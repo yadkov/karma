@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/base64"
 	"encoding/hex"
+	"encoding/json"
 	"fmt"
 	"log/slog"
 	"net/http"
@@ -74,10 +75,10 @@ func redirectIndex(w http.ResponseWriter, r *http.Request) {
 func index(w http.ResponseWriter, _ *http.Request) {
 	noCache(w)
 
-	filtersJSON, _ := marshalJSON(config.Config.Filters.Default)
+	filtersJSON, _ := json.Marshal(config.Config.Filters.Default)
 	filtersB64 := base64.StdEncoding.EncodeToString(filtersJSON)
 
-	defaults, _ := marshalJSON(config.Config.UI)
+	defaults, _ := json.Marshal(config.Config.UI)
 	defaultsB64 := base64.StdEncoding.EncodeToString(defaults)
 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
